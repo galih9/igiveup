@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://c7m5ucpfnaq11"]
+
+[ext_resource type="Script" uid="uid://dvf3vljxg4rgi" path="res://ui/CombatUI.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://bwrh3jwxbvrj7" path="res://assets/fonts/Silkscreen-Regular.ttf" id="2_font"]
+
+[sub_resource type="Theme" id="Theme_1"]
+default_font = ExtResource("2_font")
+default_font_size = 8
+Button/styles/disabled = null
+Button/styles/focus = null
+Button/styles/hover = null
+Button/styles/normal = null
+Button/styles/pressed = null
+
+[node name="CombatUI" type="CanvasLayer" unique_id=1881731362 node_paths=PackedStringArray("turn_order_bar", "player_panel", "enemy_panel", "log_label", "tick_label", "action_panel", "action_turn_label", "skill_buttons_row", "target_section", "target_label", "target_buttons_row")]
+script = ExtResource("1_script")
+turn_order_bar = NodePath("Root/VBox/TurnOrderBar")
+player_panel = NodePath("Root/VBox/Mid/PlayerPanel")
+enemy_panel = NodePath("Root/VBox/Mid/EnemyPanel")
+log_label = NodePath("Root/VBox/LogPanel/LogLabel")
+tick_label = NodePath("Root/VBox/Header/TickLabel")
+action_panel = NodePath("Root/ActionPanel")
+action_turn_label = NodePath("Root/ActionPanel/VBox/TurnLabel")
+skill_buttons_row = NodePath("Root/ActionPanel/VBox/SkillRow")
+target_section = NodePath("Root/ActionPanel/VBox/TargetSection")
+target_label = NodePath("Root/ActionPanel/VBox/TargetSection/TargetLabel")
+target_buttons_row = NodePath("Root/ActionPanel/VBox/TargetSection/TargetRow")
+
+[node name="Root" type="Control" parent="." unique_id=523184682]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1")
+
+[node name="Background" type="ColorRect" parent="Root" unique_id=497529253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.1, 1)
+
+[node name="VBox" type="VBoxContainer" parent="Root" unique_id=443642263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="Header" type="HBoxContainer" parent="Root/VBox" unique_id=1531482412]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/VBox/Header" unique_id=814008898]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+text = " COMBAT"
+
+[node name="TickLabel" type="Label" parent="Root/VBox/Header" unique_id=333173044]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+text = "T:0 "
+
+[node name="TurnOrderBar" type="HBoxContainer" parent="Root/VBox" unique_id=554262561]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Mid" type="HBoxContainer" parent="Root/VBox" unique_id=1491832477]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="PlayerPanel" type="VBoxContainer" parent="Root/VBox/Mid" unique_id=1820876576]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="EnemyPanel" type="VBoxContainer" parent="Root/VBox/Mid" unique_id=87529213]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="LogPanel" type="ColorRect" parent="Root/VBox" unique_id=377151578]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="LogLabel" type="RichTextLabel" parent="Root/VBox/LogPanel" unique_id=1415524172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+scroll_active = false
+scroll_following = true
+
+[node name="ActionPanel" type="ColorRect" parent="Root" unique_id=12340521]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.04, 0.15, 0.07, 0.95)
+
+[node name="VBox" type="VBoxContainer" parent="Root/ActionPanel" unique_id=99444348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="TurnLabel" type="Label" parent="Root/ActionPanel/VBox" unique_id=1527352811]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.55, 1)
+text = "YOUR TURN"
+horizontal_alignment = 1
+
+[node name="SkillRow" type="HFlowContainer" parent="Root/ActionPanel/VBox" unique_id=1518674888]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+alignment = 1
+
+[node name="TargetSection" type="VBoxContainer" parent="Root/ActionPanel/VBox" unique_id=1383425448]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="TargetLabel" type="Label" parent="Root/ActionPanel/VBox/TargetSection" unique_id=1374789514]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+text = "Select Target"
+horizontal_alignment = 1
+
+[node name="TargetRow" type="HFlowContainer" parent="Root/ActionPanel/VBox/TargetSection" unique_id=531711630]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+alignment = 1
